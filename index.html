@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprout: a tiny language that grows plants</title>
+<meta name="description" content="Write a few lines of code and watch them grow into a plant.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 30V14' stroke='%232f7d4f' stroke-width='3'/><path d='M16 17Q4 17 4 5q12 0 12 12Q17 9 28 9q0 11-12 11' fill='%232f7d4f'/></svg>">
+<link rel="stylesheet" href="playground.css">
+</head>
+<body>
+<header>
+  <h1>Sprout</h1>
+  <p>A tiny programming language that grows plants. Edit the code and the plant changes.</p>
+  <a href="https://github.com/SoupLabs/sprout-lang">Source on GitHub</a>
+</header>
+<main>
+  <section class="code" aria-label="Code">
+    <div class="tabs" id="examples" role="group" aria-label="Examples"></div>
+    <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Sprout program"></textarea>
+    <pre id="message" role="status"></pre>
+  </section>
+  <section class="plot" aria-label="Plant">
+    <canvas id="plant" role="img" aria-label="The plant grown by your program"></canvas>
+    <div class="controls">
+      <label>Seed <input id="seed" type="number" min="1" max="99999" value="1"></label>
+      <button id="reseed">New seed</button>
+      <button id="replay">Grow again</button>
+      <button id="share">Copy link</button>
+      <button id="download">Save SVG</button>
+    </div>
+  </section>
+</main>
+<details>
+  <summary>The whole language on one card</summary>
+  <dl>
+    <dt>grow 20</dt><dd>Grow a stem 20 long</dd>
+    <dt>jump 20</dt><dd>Move without drawing</dd>
+    <dt>turn 30</dt><dd>Turn right 30 degrees. Negative turns left</dd>
+    <dt>width 4</dt><dd>Set stem thickness</dd>
+    <dt>color '#3a7d44'</dt><dd>Set the color</dd>
+    <dt>leaf 12, flower 12</dt><dd>Add a leaf or flower of that size</dd>
+    <dt>branch { ... }</dt><dd>Do something, then return to where you were</dd>
+    <dt>repeat 5 { ... }</dt><dd>Do it five times</dd>
+    <dt>if a &lt; 3 { ... } else { ... }</dt><dd>Choose</dd>
+    <dt>let a = 3</dt><dd>Make a variable. Change it with a = 4</dd>
+    <dt>plant fern(size) { ... }</dt><dd>Define a plant that can grow inside itself</dd>
+    <dt>stop</dt><dd>Finish this plant</dd>
+    <dt>random(1, 5)</dt><dd>Also sin, cos, sqrt, abs, floor, min, max</dd>
+  </dl>
+</details>
+<script type="module" src="playground.js"></script>
+</body>
+</html>

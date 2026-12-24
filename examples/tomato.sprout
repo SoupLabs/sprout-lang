@@ -1,0 +1,22 @@
+# A tomato vine: leaves on alternating sides, flowers along the way.
+plant vine(length, side) {
+  if length < 1 { stop }
+  color '#3f7a3a'
+  width 1 + length / 5
+  grow 15
+  branch {
+    turn 60 * side
+    width 1.5
+    grow 14
+    leaf 24
+    branch { turn 40  leaf 16 }
+    branch { turn -40 leaf 16 }
+  }
+  if length % 3 == 0 {
+    branch { turn -75 * side  width 1.5  grow 12  color '#d9412b'  flower 15 }
+  }
+  turn random(-9, 9)
+  vine(length - 1, -side)
+}
+
+vine(16, 1)

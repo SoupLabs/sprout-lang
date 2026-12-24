@@ -1,0 +1,15 @@
+# A tree that blooms at the tips. Change the seed for a new one.
+plant tree(size) {
+  if size < 9 {
+    color '#e8607a'
+    flower random(7, 13)
+    stop
+  }
+  color '#6b4a3a'
+  width size / 6
+  grow size * random(0.7, 1)
+  branch { turn random(14, 34)   tree(size * random(0.7, 0.82)) }
+  branch { turn random(-34, -14) tree(size * random(0.7, 0.82)) }
+}
+
+tree(62)

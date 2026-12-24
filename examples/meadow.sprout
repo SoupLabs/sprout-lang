@@ -1,0 +1,24 @@
+# A row of flowers, each a slightly different height.
+plant stalk(height) {
+  color '#4b8b3b'
+  width 2.5
+  let bend = random(-3, 3)
+  let step = 0
+  repeat 8 {
+    grow height / 8
+    turn bend
+    step = step + 1
+    if step % 3 == 0 {
+      branch { turn 55   leaf height / 5 }
+      branch { turn -55  leaf height / 5 }
+    }
+  }
+  if random(0, 1) < 0.5 { color '#d64933' } else { color '#7a5cc0' }
+  flower random(12, 20)
+}
+
+let x = 0
+repeat 9 {
+  branch { turn 90  jump x  turn -90  stalk(random(60, 150)) }
+  x = x + 34
+}

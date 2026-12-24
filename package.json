@@ -1,0 +1,13 @@
+{
+  "name": "sprout-lang",
+  "version": "1.0.0",
+  "description": "A tiny programming language that grows plants",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "sprout": "cli.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  }
+}

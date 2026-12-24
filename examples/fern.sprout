@@ -1,0 +1,13 @@
+# A fern: each frond is a smaller copy of the whole.
+plant frond(size, lean) {
+  if size < 3 { stop }
+  width size / 14
+  grow size * 0.3
+  branch { turn 52   frond(size * 0.42, lean) }
+  branch { turn -52  frond(size * 0.42, -lean) }
+  turn lean
+  frond(size * 0.86, lean)
+}
+
+color '#2f7d4f'
+frond(70, random(2, 5))
